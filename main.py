@@ -1,18 +1,18 @@
 import os
 
 LINE = (
-    "Sorry, my dentist had both hands in my mouth when you texted, "
-    "so I answered with my eyebrows and spent three days assuming you speak brow."
+    "I typed 'on my way' at 7:04 and never hit send, showed up anyway, "
+    "then spent three days waiting for your apology for standing me up."
 )
 
 
-def main():
+def write_line():
     targets = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        targets.append(os.path.join(env_dir, "entry.txt"))
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if out_dir:
+        targets.append(os.path.join(out_dir, "entry.txt"))
     targets.append("/output/entry.txt")
-    targets.append(os.path.join("output", "entry.txt"))
+    targets.append(os.path.join(".", "output", "entry.txt"))
     for path in targets:
         try:
             folder = os.path.dirname(path)
@@ -25,4 +25,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    write_line()
